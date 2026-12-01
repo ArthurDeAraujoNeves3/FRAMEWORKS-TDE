@@ -1,0 +1,12 @@
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Ferramentas de IA
+.claude/
+
+# Arquivos de trabalho locais (relatórios, PDFs do PI)
+_temp/
