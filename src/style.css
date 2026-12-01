@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/* Tokens do Figma "PI - Frequência" */
+@theme {
+  --font-sans: 'Questrial', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #9eea6c;
+  --color-brand-dark: #86d64f;
+  --color-brand-soft: #eefbe5;
+
+  --color-secondary: #1f4647;
+
+  --color-danger: #c81e1e;
+  --color-danger-soft: #fdecec;
+
+  --color-ink: #1d1d1d;
+  --color-ink-soft: #4b4b4d;
+  --color-muted: #6b6b6b;
+  --color-line: #ececec;
+  --color-line-soft: #f0f0f0;
+  --color-surface: #f7f7f7;
+  --color-sidebar: #1f4647;
+
+  --color-success: #167a3b;
+  --color-success-bar: #1f9d55;
+  --color-success-soft: #e7f6ec;
+  --color-warning: #9a5b00;
+  --color-warning-bar: #e0a100;
+  --color-warning-soft: #fff4e0;
+  --color-info: #1570c9;
+  --color-info-soft: #e5f1fc;
+  --color-neutral: #5c5c5c;
+  --color-neutral-soft: #efefef;
+
+  /* Gráficos (tela Início) — validados com o validador da skill de dataviz sobre #ffffff.
+     chart: acento das séries únicas; chart-track: degrau claro da mesma rampa (trilho dos medidores).
+     status-*: paleta de status fixa; sempre acompanhada de ícone + rótulo + número. */
+  --color-chart: #2a9d6f;
+  --color-chart-track: #d5efe3;
+  --color-chart-muted: #b9c4bf;
+  --color-chart-grid: #ececea;
+  --color-chart-axis: #c3c2b7;
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-critical: #d03b3b;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply h-10 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink transition-colors placeholder:text-muted/70 focus:border-ink-soft focus:outline-none disabled:bg-surface;
+  }
+
+  .input-error {
+    @apply border-brand focus:border-brand;
+  }
+
+  .table-head {
+    @apply font-display text-[11px] font-medium tracking-wide text-muted uppercase;
+  }
+}
+
+/* Transições usadas por modais e gavetas */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.25s ease;
+}
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+.pop-enter-active,
+.pop-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  transform: scale(0.97);
+}
